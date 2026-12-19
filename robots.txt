@@ -1,0 +1,57 @@
+# Resume Scan — 스타트업 이력서 10초 자가진단
+# https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan
+
+User-agent: *
+Allow: /
+
+# ── AI 검색·인용 크롤러 명시적 허용 (GEO) ──────────────────────────────
+# 답변 엔진이 이 페이지의 사실(진단 기준 4가지·가중치·로컬 처리 원칙)을
+# 검색하고 인용할 수 있도록 주요 크롤러를 개별 허용한다.
+# 서비스 요약은 /llms.txt 참고.
+
+# OpenAI (ChatGPT 검색·학습·사용자 요청 조회)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (Claude 검색·사용자 요청 조회·학습)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Gemini 계열 생성형 검색·학습 제어)
+User-agent: Google-Extended
+Allow: /
+
+# Apple (Apple Intelligence 계열)
+User-agent: Applebot-Extended
+Allow: /
+
+# 기타 주요 AI 검색 엔진
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/sitemap.xml
