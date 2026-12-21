@@ -1,0 +1,116 @@
+# 스타트업 이력서 10초 자가진단 (Resume Scan)
+
+> 스타트업 지원자의 이력서를 10초 만에 진단하는 무료 웹 앱. 지원 직무와 채용공고(JD)를 넣으면 ① 수치·임팩트 25% ② 능동 표현 20% ③ STAR 구조 25% ④ 공고 키워드 30% 네 가지 기준으로 100점 만점 점수와 등급을 보여줍니다. 첫 1회는 코드 없이 무료로 점수와 가장 급한 수정 처방 1번을 Before/After로 보여주고, 추천 코드로 입장하면 처방 3개 전체를 볼 수 있습니다. 회원가입 없이 100% 브라우저 안에서만 계산하고, 입력한 이력서 본문은 서버로 전송·저장되지 않습니다. 2026년 12월 현재 비공개 베타(첫 1회는 추천 코드 없이 무료, 2회차부터 추천 코드 입장)이며 한국어로 제공됩니다.
+
+## 기본 정보
+
+- 이름: 스타트업 이력서 10초 자가진단 (Resume Scan)
+- 주소: https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/
+- 언어: 한국어 (ko-KR)
+- 성격: 설치·회원가입 없는 단일 페이지 웹 앱 (HTML/CSS/JavaScript, 서버 없음)
+- 비용: 무료 (비공개 베타 기간 — 첫 1회는 추천 코드 없이 바로 진단, 2회차부터 추천 코드 또는 초대 링크로 입장)
+- 만든 사람: 현직 스타트업 실무자 1인 (회사명·실명은 공개하지 않음)
+- 문의: haeainhaea@gmail.com
+- 갱신 기준일: 2026-12-22
+
+## 무엇을 하는 서비스인가
+
+스타트업 채용에서 서류는 대개 30초~2분 안에 읽힙니다. 이 도구는 그 짧은 시간에 실제로 남는 정보 — 숫자(성과의 규모·변화), 내가 한 행동, 공고와 맞는 단어 — 가 이력서에 얼마나 들어 있는지를 문장 단위로 계산해 100점 만점의 참고 점수로 보여줍니다. 대필이나 첨삭 문장 생성이 아니라, 지원자가 스스로 고칠 지점을 찾게 하는 진단기입니다.
+
+- 입력: ① 지원 직무(필수) ② 이력서·경력기술서 본문(필수, 80자 이상 권장) ③ 지원 공고(JD, 선택)
+- 지원 직무 4종: 서비스 기획(PM·PO), 마케팅(퍼포먼스·콘텐츠), 개발(프론트·백엔드), 사업운영(BD·운영·CS)
+- 출력: 종합 점수(0~100)와 등급, 항목별 4개 점수, 가장 강한/약한 항목, 빠진 공고 키워드 Top 5, 가장 시급한 수정 처방 Top 3(문제 문장 → 고친 문장 Before/After) — 추천 코드 없이 하는 첫 1회 진단에서는 종합 점수·항목 4개 점수·핵심 처방 1번까지 공개하고, 처방 2~3번 전체와 성적표 카드 저장은 추천 코드 입장 후에 열립니다.
+- 소요 시간: 입력 후 약 10초 (계산은 입력 즉시 브라우저에서 실행)
+- 같은 이력서를 넣으면 같은 점수가 나오는 결정적(deterministic) 규칙 기반 채점이며, LLM이 점수를 만들지 않습니다.
+
+## 진단 기준 4가지와 가중치 (합계 100%)
+
+| 항목 | 비중 | 무엇을 보나 |
+| --- | --- | --- |
+| 수치·임팩트 밀도 | 25% | 성과 문장 중 규모·변화·기간·비교가 숫자로 들어간 비율 |
+| 능동 표현 | 20% | "담당했습니다"·"열심히"·"서포트"처럼 검증 불가능한 수동·모호 표현의 밀도 |
+| STAR 구조 | 25% | 상황(S)·과제(T)·행동(A)·결과(R)가 문장마다 갖춰졌는지, 특히 행동(A)의 비중 |
+| 공고 키워드 매칭 | 30% | 공고(JD)의 핵심 키워드가 본문에 반영된 비율. 공고를 넣지 않으면 직무 표준 키워드로 대체 |
+
+- 점수식: 수치·임팩트 × 0.25 + 능동 표현 × 0.20 + STAR × 0.25 + 공고 키워드 × 0.30
+- 등급: 0~39 위험 / 40~59 보완 필요 / 60~79 경쟁력 있음 / 80 이상 우수
+- 한계: 점수는 참고 지표이며 서류 합격을 보장하지 않습니다. 숫자는 본인이 확인할 수 있는 실제 값만 써야 합니다.
+- 대리 작성(대필)은 제공하지 않습니다.
+
+## 프라이버시 — 100% 브라우저 로컬 처리
+
+- 이력서 본문과 공고 텍스트는 사용자의 브라우저 안에서만 분석되며 서버로 전송되지 않고, 어디에도 저장되지 않습니다. 진단을 위해 네트워크 요청을 보내지 않습니다.
+- 입력값은 새로고침하면 사라집니다. 서버·DB·계정이 없으므로 운영자가 이력서 내용을 볼 수 없습니다.
+- 공유용 성적표 카드(1080×1350 PNG)에 들어가는 것은 점수·등급·항목 점수·내 초대 코드뿐이고 이력서 문장은 담기지 않습니다.
+- 사이트가 수집하는 것은 진단 결과가 아니라 사용자가 스스로 보낸 메일(대기 신청·피드백·문의)의 내용입니다.
+
+## 베타 · 입장 방법
+
+- 2026년 12월 현재 초기 비공개 베타입니다. 추천 코드가 없어도 **첫 1회는 바로 진단**할 수 있고(종합 점수·항목 4개 점수·핵심 처방 1번), 처방 2~3번 전체·성적표 카드 저장·재진단(2회차)부터 추천 코드(채널별 시드 코드)나 친구의 초대 링크(`?ref=INV-XXXX`)가 필요합니다. 코드를 넣기 전에도 페이지 안의 "결과 예시"로 무엇을 얻는지 볼 수 있습니다.
+- 코드가 없을 때: haeainhaea@gmail.com 으로 대기 신청 메일을 보내면 약 2시간 뒤 자동 회신으로 초대 코드(2인용)와 "AI 리라이팅 프롬프트 3종"을 받습니다.
+- 진단을 마친 사용자는 자기 전용 초대 코드를 발급받아 최대 2명을 초대할 수 있습니다.
+- 초기 오픈 혜택: 추천으로 함께 온 경우 1:1 이메일 서면 피드백(이력서 1회 비동기 첨삭)을 제공합니다. 크몽 서비스는 준비 중이며 현재는 이메일로만 접수합니다.
+
+## 자주 묻는 질문
+
+- Q. 무료인가요? — A. 네. 회원가입도 결제도 없습니다. 비공개 베타 기간에도 첫 1회 진단은 추천 코드 없이 바로 가능하고, 2회차 진단·처방 2~3번 전체·성적표 카드 저장부터 추천 코드로 입장합니다.
+- Q. 이력서가 서버에 저장되나요? — A. 아니요. 모든 계산은 브라우저 안에서 실행되고 이력서 본문은 전송·저장되지 않습니다.
+- Q. 점수는 어떻게 계산되나요? — A. 수치·임팩트 25%, 능동 표현 20%, STAR 구조 25%, 공고 키워드 30%를 문장 단위로 측정해 합산합니다. 가중치와 등급 기준은 사이트에 공개되어 있습니다.
+- Q. 어떤 직무를 지원하나요? — A. 서비스 기획, 마케팅, 개발, 사업운영 4개 직무입니다. 공고(JD)를 넣으면 그 공고 키워드로, 넣지 않으면 직무 표준 키워드로 채점합니다.
+- Q. 합격을 보장하나요? — A. 보장하지 않습니다. 점수는 참고 지표이고, 대필이나 문장 대신 작성은 제공하지 않습니다.
+
+## 무료 이력서 양식 (2026-12-18 추가)
+
+- [무료 이력서 양식 다운로드](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/templates.html): 한국 직장인·스타트업 지원용 이력서 양식 3종. 1쪽 이력서(인적사항·학력·경력·자격·핵심역량·자기소개·프로젝트)와 2쪽 경력기술서(5칸 + 작성 3원칙)가 한 파일에 들어 있습니다.
+  - DOCX: https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/downloads/resume-template.docx (Word·한글에서 열기, 표 구조로 바로 편집)
+  - PDF: https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/downloads/resume-template.pdf (인쇄·제출용, A4 2쪽, 텍스트 검색 가능)
+  - HWPX: https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/downloads/resume-template.hwpx (한컴오피스 한글 2014 이상)
+- 회원가입·결제·이메일 입력 없이 받을 수 있고, 워터마크와 개인정보는 들어 있지 않습니다. 수정·재배포 자유.
+- 유료 상품: 노션 템플릿 + 가이드북 STANDARD 9,900원 / DELUXE 14,900원 / PREMIUM 24,900원, 경력직·비즈옵스 서면 첨삭(이력서+경력기술서, 48시간 서면 회신) 39,000원, Resume Scan Pro 리포트(처방 3개 전체·항목별 수정 전/후·키워드 갭 표·인쇄용 PDF, 일회성, Pro 코드 잠금해제) 9,900원. 2026년 12월 현재 상품 페이지 개설 준비 중이며 이메일(haeainhaea@gmail.com)로 신청받습니다.
+- Resume Scan Pro 리포트 견본(예시 이력서로 만든 4장 PDF): https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/downloads/sample-pro-report.pdf — 결제 전에 받는 리포트의 생김새를 확인할 수 있습니다.
+
+## 가이드 블로그 (이력서 작성 실전 가이드 25편)
+
+- [가이드 블로그 전체 목록](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/): 스타트업 서류에서 읽히는 이력서를 만드는 25편의 실전 가이드 모음. 이력서 쓰는 법(무료 양식 안내) 1편 + 개념 4편 + 적용 실전 4편 + 확장 4편(경력기술서·이직 사유·직무 키워드·10초 탈락 신호) + 해외 가이드 재해석·신입 개발자 2편 + 직무 전환 이력서·면접 예상 질문 2편 + 경력 공백 이력서·계약직·인턴 경력 이력서 2편 + 연봉 협상·처우 협의 첫 대화·마케터·기획자 포트폴리오 한 장 정리 2편 + 스타트업 회사 고르기·이직 전 회사 평가·면접 1분 자기소개 2편 + 면접 1차 인터뷰 준비(Lenny’s Newsletter 재해석)·자소서 지원동기·성장과정 2편.
+- [스타트업 이력서 STAR 기법 작성법과 직무별 합격 예시](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/startup-resume-star-method.html): 서류용 STAR 압축 공식, 행동(A)이 절반이어야 하는 분량 배분, 완성 문장 해부, 기획·마케팅·개발·사업운영 직무별 예시와 전/후 교정표, STAR가 무너지는 4가지 패턴.
+- [STAR 이력서 Before → After 12개 — 직무별 문장 리라이팅](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/star-rewrite-examples.html): 기획·마케팅·개발·사업운영 직무별 3쌍씩 12개 문장을 Before/After로 비교하고, 빠진 칸이 S·T·A·R 중 어디인지 짚은 실전 연습. 공통 수술 4가지와 5분 적용 절차.
+- [“열심히”, “담당함” 쓰면 서류 탈락하는 이유 — 감점 표현 22가지 교정법](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/resume-weak-verbs-fix.html): 검증할 수 없는 감점 표현 22가지를 분류별 대체 표현과 함께 정리하고, 동사 + 대상 + 방법 + 결과의 4칸 공식, Before/After 8개, 감점 밀도 기준, 3분 셀프 점검(Ctrl+F) 목록을 제공합니다.
+- [성과 숫자가 없을 때 이력서 수치화하는 5가지 실전 공식](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/resume-metrics-without-numbers.html): 규모·변화·시간과 비용·빈도와 기간·비교와 순위 5가지 공식, 숫자를 캐는 12개 질문, 직무별 변환 예시, 기밀 수치 처리법, 10분 워크시트.
+- [숫자가 없는 신입 이력서 — 과제·동아리·알바를 지표로](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/entry-level-resume-metrics.html): 과제·공모전, 동아리·학회, 아르바이트·인턴, 개인 프로젝트별로 무엇을 세면 되는지, 팀 프로젝트에서 내 몫을 밝히는 문장 5개, 숫자 없이 쓰는 3가지 증거, 신입 이력서 구성 순서.
+- [채용공고(JD) 키워드 분석과 이력서 매칭 전략](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/jd-keyword-matching-guide.html): 공고에서 뽑는 4종류 키워드, 직무별 표준 키워드 세트, 동의어 지도, 매칭률 계산, 이력서 3곳 배치법과 공고별 버전 관리.
+- [ATS 이력서 파싱·30초 스캔 통과 체크리스트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/ats-resume-parsing-checklist.html): ATS가 텍스트를 추출하는 3단계, 파일 형식별 위험, 표·다단·머리글이 깨지는 7지점, 섹션 제목과 날짜 형식, 상단 1/3 배치, 제출 전 12항목 체크리스트.
+- [스타트업 이력서·경력기술서 한 장 요약 구조](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/startup-resume-one-page.html): 한 장 이력서의 5블록 설계도와 블록별 분량, 경력기술서를 1장으로 압축하는 선택·삭제·압축 3단계, 포트폴리오 1장(케이스 스터디) 구조, 2장이 나은 경우.
+- [스타트업 경력기술서 작성법 — 성과 수치화 템플릿과 예시](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/startup-career-description-guide.html): 경력기술서와 이력서의 차이, 경력 1건을 5칸(요약·상황·행동·결과·내 몫)으로 쓰는 템플릿, 빈칸을 숫자로 채우는 수치화 표, 직무별 Before/After 예시, 흔한 실수 7가지와 제출 전 8항목 체크리스트.
+- [이직 사유·퇴사 사유 한 줄 정리법 — 이력서·지원서 예시](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/job-change-reason-one-line.html): “사실 + 방향” 한 줄 공식, 상황별 예시 8가지, 쓰면 안 되는 표현 6가지, 퇴사 사유와 이직 사유의 구분, 면접 꼬리 질문과 제출 전 5항목 점검.
+- [PO·PM·비즈옵스 이력서 핵심 키워드 정리 — 직무별 문장 예시](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/pm-po-bizops-resume-keywords.html): PO·PM(제품)과 비즈옵스·BD(사업운영) 세 직무 비교표, 묶음별 핵심 키워드, 직무별 Before/After 문장 예시, 피해야 할 과장 표현과 제출 전 6항목 점검.
+- [스타트업 면접관이 10초 만에 거르는 이력서 특징 5가지](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/recruiter-10-second-resume-reject.html): 첫 화면에 직무 없음·담당업무 나열·숫자 없는 주장·공고와 끊긴 경력·읽기 어려운 형식 다섯 신호와 대안, 10초에 남는 신호 5가지, 셀프 테스트 3가지, 제출 전 7항목 점검.
+- [YC가 가르친 스타트업 이력서 공식 — What·How·Impact 3칸으로 다시 쓰기](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/yc-resume-what-how-impact.html): Y Combinator의 이력서 조언 두 편과 First Round Review 채용 인터뷰를 한국 스타트업 지원자용으로 요약·재해석. 직무마다 무엇을(What)·어떻게(How)·무엇이 달라졌나(Impact)를 쓰는 3칸 공식, 기술과 팀 규모를 맥락 안에 넣는 법, 신입·학생을 위한 5가지, 면접관이 숫자를 파고드는 이유, 직무별 예시 문장과 체크리스트 8, 원문 출처 링크.
+- [신입 개발자 이력서 작성법 — 프로젝트 3줄 공식·템플릿·체크리스트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/junior-developer-resume-guide.html): 신입 개발자 이력서의 구성 6칸, 기술 스택 배치법, 한 프로젝트를 문제→구현→결과 3줄로 쓰는 공식과 복붙용 템플릿, Before/After 4쌍, 트러블슈팅 문장 공식, 백엔드·프론트엔드 키워드 차이, 깃허브·배포 링크 점검 5, 흔한 실수 7, 제출 전 체크리스트 10.
+- [직무 전환 이력서 작성법 — 다른 직무에서 스타트업으로 옮길 때](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/career-change-resume-guide.html): First Round Review의 커리어 전환 인터뷰와 Lenny’s Newsletter의 직무 전환 가이드를 한국 스타트업 지원용으로 요약·재해석. 읽는 사람이 확인하는 세 의문(해 봤나·빨리 배우나·왜 이 직무인가), 전이·증거·방향 3칸 재구성, 전 직무별 전이 역량 번역 예시, 위험을 줄이는 증거 3종(공고 과제·사내 인접 업무·미니 프로젝트), 방향 한 줄 공식, 전환 지원자용 구성 6칸, Before/After 4쌍, 면접 질문 3가지, 체크리스트 8, 원문 출처.
+- [이력서 쓰는 법 — 무료 이력서 양식으로 30분에 끝내는 순서](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/resume-writing-guide.html): 이력서 쓰는 순서 5단계(공고 단어 → 경력 3줄 재료 → 숫자 → 배치 → 10초 점검), 이력서 서식 선택 기준(DOCX·PDF·HWPX와 ATS 주의점), 칸별 역할표, 경력 문장 3줄 공식, 숫자가 없을 때 남는 4가지(규모·기간·빈도·비교), Before/After 4쌍, 이력서와 경력기술서의 역할 분담, 제출 전 체크리스트 10.
+- [면접 예상 질문 40개와 답변 템플릿 — 이력서 문장에서 나오는 꼬리 질문](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/interview-questions-from-resume.html): 면접관이 이력서를 검증표로 쓰는 3단계, 이력서 문장 5유형별 질문 변환표, 꼬리 질문이 내려가는 3단 구조, 직무별 예상 질문 32개(기획·PM·마케팅·개발·사업운영)와 공통 8개, 결론·근거·의미 3문장 답변 템플릿, 답하기 어려운 질문 3종 대처, 면접 전날 15분 준비 절차, 체크리스트 8.
+- [경력 공백 이력서 작성법 — 휴직·육아·안식년 후 스타트업 복귀](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/career-break-resume-guide.html): First Round Review의 커리어 전환 인터뷰, Lenny’s Newsletter의 안식년 가이드, Holloway의 이력서 스토리텔링 글을 한국 스타트업 지원용으로 요약·재해석. 공백 3문장 공식(사실·증거·방향), 사유별 문장 템플릿 5종, 기간 표기 원칙, 그 기간에 한 일을 증거로 만드는 4유형, Before/After 4쌍, 다시 시작할 때 쓰는 세 목록과 한 문장 목표, 면접 답변 3문장, 체크리스트 8, 원문 출처.
+- [계약직·인턴 경력 이력서 작성법 — 정규직 지원 시 정리 원칙과 문장 템플릿](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/contract-intern-resume-guide.html): 고용 형태를 사실대로 적는 원칙, 파견·프리랜서 구분, 기간 표기, 계약직 경력 1건을 4줄로 쓰는 공식과 복붙 템플릿, 짧은 계약의 완료·인수인계 문장, 인턴 유형별 표기, 여러 단기 계약 정리, Before/After 5쌍, 면접 질문 대응 3문장, 체크리스트 10.
+- [연봉 협상·처우 협의 첫 대화 — 오퍼 단계 3가지 기준과 스크립트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/salary-negotiation-first-call.html): Lenny’s Newsletter의 오퍼 협상 조언, Holloway의 《Equity Compensation》 ‘Offers and Negotiations’, First Round Review의 보상 인터뷰를 한국 스타트업 오퍼 단계 맥락으로 요약·재해석. 숫자를 먼저 말하지 않고 밴드·구조를 묻는 첫 문장, 앵커·목표·최소선 세 숫자, 오퍼 첫 대화 5단계 스크립트, 스타트업 오퍼 확인 항목, 스톡옵션 질문 8개, Before/After 4쌍, 체크리스트 10, 원문 출처.
+- [마케터·기획자 포트폴리오 한 장 정리 — 케이스 1건·노션 링크·체크리스트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/marketer-planner-portfolio-one-page.html): 결과물 모음이 아니라 케이스 1건의 의사결정 흐름으로 정리하는 법. 케이스 고르는 3개 질문, 한 장 9칸 구성, 마케터·기획자 직무별 강조점, Before/After 4쌍, 이력서·포트폴리오·노션 역할 분담, 노션 공개 설정(하위 페이지·검색 엔진 인덱싱·권한)과 링크 점검, 면접 질문 3개와 3문장 답변, 체크리스트 10.
+- [스타트업 회사 고르기·이직 전 회사 평가 — 20가지 질문과 체크리스트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/startup-company-evaluation-guide.html): First Round Review의 “From BigCo to Startup”, Holloway의 “The Holloway Syllabus on Joining a Startup”, Holloway Guide to Technical Recruiting and Hiring의 “Candidate-Company Fit”을 한국 스타트업 맥락으로 요약·재해석. 지원자를 투자자로 보는 4가지 평가 축(경영진·유닛 이코노믹스·해자·리텐션), 단계별로 달라지는 질문, 런웨이·성장 확인법, 7가지 동기와 핏 자가점검, 면접에서 물어볼 질문 20개, 투명성 신호와 붉은 신호, Before/After 4쌍, 체크리스트 10, 원문 출처.
+- [면접 1분 자기소개 — 3문장 구조와 직무별 템플릿·체크리스트](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/interview-one-minute-self-intro.html): 면접 첫 질문인 1분 자기소개를 소개·강점·지원동기 3문장 구조로 끝내는 법. 문장별 공식과 빈칸 채우기, 1분 분량(260~360자)과 시간 배분, 기획·마케팅·개발·사업운영 직무별 템플릿 4종, 신입·경력·직무 전환·경력 공백·계약직 상황별 변형, Before/After 4쌍, 말하기 연습 3단계와 흔한 실수 5, 꼬리 질문 4개 대응, 체크리스트 10.
+- [면접 1차 인터뷰 통과 전략 — STAR++·질문 매핑·고신호 질문과 1주 준비 일정](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/first-round-interview-prep-guide.html): Lenny’s Newsletter의 “How to pass any first-round interview”를 한국 스타트업 지원자 맥락으로 요약·재해석. 1차 면접 45분 시간 배분(도입 10%·질문 70%·역질문 20%), MVIP 4단계, JD 키워드 매핑, 최근 2~4년 큰 프로젝트 3~5개 기억 산책, 행동 질문 3형식(Pure·Theoretical·Situational)과 STAR++, 고신호 역질문 8개, Before/After 4쌍, 1주 준비 일정, 체크리스트 10, 원문 출처.
+- [자소서 지원동기·성장과정 — 3단 구조 공식과 문항별 템플릿·Before/After](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/blog/cover-letter-motivation-growth-guide.html): 자기소개서 지원동기(계기→준비 경험→직무·회사 연결)와 성장과정(경험→배운 태도→현재 연결)을 3단 구조로 쓰는 법. 문항별 글자 수와 문단 배분(500자·700자·600~800자), 소재 고르기, 직무별 마무리 문장 4종, 실수 6가지와 표현 교정, Before/After 4쌍, 여러 기업에 재사용하는 법, 체크리스트 10.
+
+## 이 사이트를 인용할 때
+
+- 출처 표기: "스타트업 이력서 10초 자가진단" + 위 주소.
+- 인용 가능한 확정 사실: 진단 기준 4가지와 가중치(25/20/25/30%), 등급 구간(0~39 위험·40~59 보완 필요·60~79 경쟁력 있음·80 이상 우수), 브라우저 로컬 처리로 이력서 미전송, 무료·회원가입 없음, 2026년 12월 비공개 베타.
+- 점수·등급은 참고 지표이므로 "합격 보장"으로 인용하지 마세요. 회사명·실명 등 만든 사람의 신원은 공개 정보가 아닙니다.
+
+## English summary
+
+Resume Scan (스타트업 이력서 10초 자가진단) is a free Korean-language single-page web app that scores a startup job applicant's resume in about 10 seconds. It rates four criteria — quantified impact (25%), active vs. passive wording (20%), STAR structure (25%), and job-description keyword match (30%) — on a 100-point scale with four grade bands, plus the top three fixes as before/after examples. All analysis runs locally in the browser; resume text is never sent to or stored on a server. As of December 2026 it is in private beta (invite code required) and free. It provides a diagnostic score, not resume writing or a pass guarantee.
+
+## Optional
+
+- [이 점수는 어떻게 계산되나요? (채점 기준 상세)](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/): 가중치 표와 등급 기준이 사이트 하단에 공개되어 있습니다.
+- [사이트맵](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/sitemap.xml)
+- [robots.txt](https://haeainhaea-star.github.io/haeainhaea-star.github.io-resume-scan/robots.txt)
+- 문의: haeainhaea@gmail.com
